@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ilmoz — O'quv Markazlari Uchun Boshqaruv Tizimi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #030408;
+      --bg-soft: #080a12;
+      --bg-elevated: #0e111e;
+      --brand-300: #8bb1ff;
+      --brand-400: #5785ff;
+      --brand-500: #2563eb;
+      --brand-600: #1d4ed8;
+      --purple-400: #a78bfa;
+      --cyan-400: #22d3ee;
+      --green-400: #34d399;
+      --pink-400: #f472b6;
+      --white: #fff;
+      --white-80: rgba(255, 255, 255, 0.8);
+      --white-60: rgba(255, 255, 255, 0.6);
+      --white-40: rgba(255, 255, 255, 0.4);
+      --white-20: rgba(255, 255, 255, 0.2);
+      --white-10: rgba(255, 255, 255, 0.1);
+      --white-05: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bg-gradient {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: 
+        radial-gradient(ellipse 70% 60% at 50% -10%, rgba(37, 99, 235, 0.18), transparent 70%), 
+        radial-gradient(ellipse 60% 40% at 85% 85%, rgba(167, 139, 250, 0.08), transparent 60%);
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      z-index: 1;
+      pointer-events: none;
+      animation: float-slow 12s ease-in-out infinite alternate;
+    }
+
+    .orb1 {
+      width: 600px;
+      height: 600px;
+      top: -20%;
+      left: -10%;
+      background: rgba(37, 99, 235, 0.12);
+    }
+
+    .orb2 {
+      width: 500px;
+      height: 500px;
+      bottom: -15%;
+      right: -10%;
+      background: rgba(167, 139, 250, 0.08);
+      animation-delay: -4s;
+    }
+
+    @keyframes float-slow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, 30px) scale(1.1); }
+    }
+
+    #progressBar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--brand-400), var(--purple-400));
+      z-index: 100;
+      transition: width 0.3s ease;
+    }
+
+    .slides-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 8%;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .slide-number {
+      position: absolute;
+      top: 40px;
+      left: 8%;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--brand-300);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slide-number::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand-400);
+      box-shadow: 0 0 10px var(--brand-400);
+    }
+
+    h1, h2 {
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: 3.8rem;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 2.8rem;
+      margin-bottom: 16px;
+    }
+
+    p {
+      font-size: 1.15rem;
+      color: var(--white-80);
+      text-align: center;
+      max-width: 750px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, #fff 30%, var(--brand-300) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .text-gradient-animated {
+      background: linear-gradient(90deg, var(--brand-300), var(--purple-400), var(--cyan-400), var(--brand-300));
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 8s linear infinite;
+    }
+
+    @keyframes shine {
+      to { background-position: 300% center; }
+    }
+
+    /* Cards and Grids */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 32px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      width: 100%;
+      max-width: 1050px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      width: 100%;
+      max-width: 1050px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      width: 100%;
+      max-width: 1050px;
+    }
+
+    /* Specific components */
+    .feature-box {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .feature-title {
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+      color: var(--white);
+    }
+
+    .feature-text {
+      font-size: 0.9rem;
+      color: var(--white-60);
+      line-height: 1.5;
+    }
+
+    /* Mockups */
+    .mockup-window {
+      background: var(--bg-soft);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      overflow: hidden;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+
+    .mockup-header {
+      background: var(--bg-elevated);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mockup-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--white-20);
+    }
+
+    .mockup-body {
+      padding: 20px;
+    }
+
+    /* Controls styling */
+    .nav-controls {
+      position: fixed;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      z-index: 100;
+      background: rgba(3, 4, 8, 0.6);
+      padding: 10px 24px;
+      border-radius: 40px;
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--white-60);
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: color 0.3s ease, transform 0.2s ease;
+      outline: none;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      color: var(--white);
+      transform: scale(1.1);
+    }
+
+    .nav-btn:disabled {
+      color: var(--white-20);
+      cursor: not-allowed;
+    }
+
+    .nav-dots {
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--white-20);
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .nav-dot.active {
+      background: var(--brand-400);
+      transform: scale(1.35);
+      box-shadow: 0 0 10px var(--brand-400);
+    }
+
+    .slide-counter {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--white-40);
+      letter-spacing: 0.05em;
+      min-width: 48px;
+      text-align: center;
+    }
+
+    /* Lists styling */
+    .problem-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .problem-item {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      background: rgba(255,255,255,0.01);
+      border: 1px solid var(--glass-border);
+      padding: 20px;
+      border-radius: 18px;
+    }
+
+    .problem-number {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--pink-400);
+      opacity: 0.8;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(37, 99, 235, 0.1);
+      border: 1px solid rgba(37, 99, 235, 0.25);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--brand-300);
+      margin-bottom: 20px;
+    }
+
+    .badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand-400);
+      box-shadow: 0 0 8px var(--brand-400);
+    }
+
+    /* Tables */
+    .comp-table {
+      width: 100%;
+      max-width: 900px;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .comp-table th, .comp-table td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .comp-table th {
+      font-weight: 700;
+      color: var(--white-60);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .comp-table td {
+      font-size: 0.95rem;
+      color: var(--white-80);
+    }
+
+    .comp-table tr.highlight-row {
+      background: rgba(37, 99, 235, 0.06);
+    }
+
+    .comp-table tr.highlight-row td {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    /* Pricing table stats */
+    .price-num {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin: 12px 0 4px;
+    }
+
+    /* Contact page style */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      width: 100%;
+      max-width: 700px;
+      margin-top: 20px;
+    }
+
+    .contact-box {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 24px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid var(--glass-border);
+    }
+
+    .contact-icon {
+      font-size: 1.4rem;
+      color: var(--brand-300);
+    }
+
+    /* Helper styles */
+    .reveal {
+      opacity: 0;
+    }
+
+    .check { color: var(--green-400); font-weight: bold; }
+    .cross { color: var(--pink-400); font-weight: bold; }
+  </style>
+</head>
+
+<body>
+  <div id="progressBar"></div>
+  <canvas id="particles"></canvas>
+  <div class="bg-gradient"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+
+  <div class="slides-container">
+    <!-- SLIDE 1: COVER -->
+    <section class="slide active" data-slide="0">
+      <div class="badge reveal"><span class="dot"></span>Ilmoz LMS</div>
+      <h1 class="text-gradient-animated reveal" style="font-size: 4.5rem; font-weight:900; margin-bottom:12px;">Ilmoz</h1>
+      <h2 class="reveal" style="font-size: 2.1rem; color: var(--white-80); margin-bottom: 24px; font-weight: 500;">
+        O'quv markazini boshqarishda <span style="color: var(--brand-300); font-weight: 700;">yangi davr</span>
+      </h2>
+      <p class="reveal" style="font-size: 1.1rem; max-width: 600px; color: var(--white-60)">
+        CRM, avtomatlashtirilgan moliya, elektron jurnal, dars jadvallari va Sun'iy Intellekt yordamchisi. Barchasi bitta qulay tizimda.
+      </p>
+      <p class="reveal" style="margin-top: 40px; font-size: 0.8rem; color: var(--white-20); letter-spacing: 0.15em; text-transform: uppercase;">
+        Boshqarish uchun &#8592; va &#8594; tugmalaridan foydalaning
+      </p>
+    </section>
+
+    <!-- SLIDE 2: THE PROBLEMS -->
+    <section class="slide" data-slide="1">
+      <span class="slide-number">02 / Muammolar</span>
+      <h2 class="reveal">Siz ham ushbu <span class="text-gradient" style="color: var(--pink-400)">muammolarga</span> duch kelasizmi?</h2>
+      <p class="reveal">Ko'plab o'quv markazlari tizim yo'qligi sababli daromad va vaqt yo'qotishadi</p>
+      
+      <div class="problem-list">
+        <div class="problem-item reveal">
+          <div class="problem-number">01</div>
+          <div>
+            <h3 style="margin-bottom: 4px; font-size: 1.05rem;">Chalkash jadvallar</h3>
+            <p style="text-align: left; font-size: 0.85rem; color: var(--white-60); margin: 0;">Excel va daftarlardagi dars jadvallari xonalar to'qnashuvi hamda chalkashliklarga olib keladi.</p>
+          </div>
+        </div>
+        <div class="problem-item reveal">
+          <div class="problem-number">02</div>
+          <div>
+            <h3 style="margin-bottom: 4px; font-size: 1.05rem;">Qarzdorlarni nazorat qila olmaslik</h3>
+            <p style="text-align: left; font-size: 0.85rem; color: var(--white-60); margin: 0;">Kim qachon to'lashi kerakligini qo'lda hisoblash soatlab vaqt oladi va to'lovlar kechikadi.</p>
+          </div>
+        </div>
+        <div class="problem-item reveal">
+          <div class="problem-number">03</div>
+          <div>
+            <h3 style="margin-bottom: 4px; font-size: 1.05rem;">Qog'ozbozlik va vaqt yo'qotilishi</h3>
+            <p style="text-align: left; font-size: 0.85rem; color: var(--white-60); margin: 0;">Davomat belgilash va o'quvchilarni guruhlarga taqsimlash administratorlardan juda ko'p kuch talab qiladi.</p>
+          </div>
+        </div>
+        <div class="problem-item reveal">
+          <div class="problem-number">04</div>
+          <div>
+            <h3 style="margin-bottom: 4px; font-size: 1.05rem;">Analitika va hisobotlar yo'qligi</h3>
+            <p style="text-align: left; font-size: 0.85rem; color: var(--white-60); margin: 0;">Markaz qanchalik samarali ishlayotganini, toza daromadni va o'sish dinamikasini ko'rib bo'lmaydi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: CRM & STUDENT BASE -->
+    <section class="slide" data-slide="2">
+      <span class="slide-number">03 / CRM Tizim</span>
+      <div class="grid-2" style="align-items: center;">
+        <div style="text-align: left;">
+          <div class="badge reveal"><span class="dot"></span>Talabalar bazasi</div>
+          <h2 class="reveal" style="text-align: left; margin-bottom: 20px;">Barcha o'quvchilar <span class="text-gradient">bir joyda</span></h2>
+          <p class="reveal" style="text-align: left; margin-bottom: 24px; font-size: 1rem; color: var(--white-60)">
+            Excel va qog'oz daftarlarni unuting. Har bir talaba haqidagi ma'lumotlar, guruhlar tarixi va to'lovlar holati xavfsiz saqlanadi.
+          </p>
+          <div class="reveal space-y-4" style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="display:flex; gap:10px; align-items:center;">
+              <span class="check">&#x2713;</span> <span style="font-size: 0.95rem;">Tezkor qidiruv va filtrlash (faol, faol bo'lmagan, bitiruvchilar)</span>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <span class="check">&#x2713;</span> <span style="font-size: 0.95rem;">Ota-onalar kontaktlari va o'quvchining yagona profili</span>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <span class="check">&#x2713;</span> <span style="font-size: 0.95rem;">Yangi kelgan arizalar (leadlar) ustida oson ishlash</span>
+            </div>
+          </div>
+        </div>
+        <div class="mockup-window reveal">
+          <div class="mockup-header">
+            <div class="mockup-dot"></div>
+            <div class="mockup-dot"></div>
+            <div class="mockup-dot"></div>
+            <span style="font-size: 0.75rem; color: var(--white-40); margin-left: 10px;">ilmoz.uz/students</span>
+          </div>
+          <div class="mockup-body" style="font-size: 0.8rem; line-height: 1.6;">
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--white-10); padding-bottom: 8px; margin-bottom: 10px; font-weight:700;">
+              <span>F.I.Sh</span>
+              <span>Guruh</span>
+              <span>Holat</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.03);">
+              <span>Jasur Aliyev</span>
+              <span>IELTS Focus</span>
+              <span style="color: var(--green-400)">Faol</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.03);">
+              <span>Madina Sobirova</span>
+              <span>Mental Arifmetika</span>
+              <span style="color: var(--green-400)">Faol</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 6px 0;">
+              <span>Temur Karimov</span>
+              <span>Junior Python</span>
+              <span style="color: var(--purple-400)">Sinovda</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: ATTENDANCE & SMS -->
+    <section class="slide" data-slide="3">
+      <span class="slide-number">04 / Elektron Jurnal</span>
+      <div class="grid-2" style="align-items: center;">
+        <div class="mockup-window reveal">
+          <div class="mockup-header">
+            <div class="mockup-dot"></div>
+            <div class="mockup-dot"></div>
+            <div class="mockup-dot"></div>
+            <span style="font-size: 0.75rem; color: var(--white-40); margin-left: 10px;">ilmoz.uz/groups/ielts-1</span>
+          </div>
+          <div class="mockup-body" style="font-size: 0.8rem;">
+            <p style="text-align: left; font-size: 0.85rem; font-weight: 700; margin-bottom: 12px; color: var(--white);">Davomat va baholar (18-Oktyabr)</p>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span>1. Jasur Aliyev</span>
+              <span style="background: rgba(52, 211, 153, 0.15); color: var(--green-400); padding: 2px 8px; border-radius: 4px; font-weight:700;">+ keldi</span>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span>2. Madina Sobirova</span>
+              <span style="background: rgba(244, 114, 182, 0.15); color: var(--pink-400); padding: 2px 8px; border-radius: 4px; font-weight:700;">- kelmadi</span>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span>3. Temur Karimov</span>
+              <span style="background: rgba(52, 211, 153, 0.15); color: var(--green-400); padding: 2px 8px; border-radius: 4px; font-weight:700;">+ keldi</span>
+            </div>
+          </div>
+        </div>
+        <div style="text-align: left;">
+          <div class="badge reveal" style="background: rgba(167, 139, 250, 0.1); border-color: rgba(167, 139, 250, 0.25); color: var(--purple-400);"><span class="dot" style="background: var(--purple-400); box-shadow: 0 0 8px var(--purple-400)"></span>Elektron Jurnal</div>
+          <h2 class="reveal" style="text-align: left; margin-bottom: 20px;">Bir klikda <span class="text-gradient">davomat va jurnal</span></h2>
+          <p class="reveal" style="text-align: left; margin-bottom: 24px; font-size: 1rem; color: var(--white-60)">
+            O'qituvchilar darsda o'quvchilarni belgilashi bilan bir vaqtda butun statistika yangilanadi. Ortiqcha qog'oz jurnallarning keragi yo'q.
+          </p>
+          <div class="reveal" style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="display:flex; gap:10px; align-items:center;">
+              <span class="check" style="color: var(--purple-400)">&#x2713;</span> <span style="font-size: 0.95rem;">Oson baholash va dars mavzularini kiritish</span>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <span class="check" style="color: var(--purple-400)">&#x2713;</span> <span style="font-size: 0.95rem;">Kelmagan o'quvchilar haqida administratorga tezkor xabar</span>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <span class="check" style="color: var(--purple-400)">&#x2713;</span> <span style="font-size: 0.95rem;">Ota-onalar uchun bolalarining davomatini onlayn kuzatish imkoni</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: FINANCE & PAYMENTS -->
+    <section class="slide" data-slide="4">
+      <span class="slide-number">05 / Moliya</span>
+      <div class="grid-2" style="align-items: center;">
+        <div style="text-align: left;">
+          <div class="badge reveal" style="background: rgba(52, 211, 153, 0.1); border-color: rgba(52, 211, 153, 0.25); color: var(--green-400);"><span class="dot" style="background: var(--green-400); box-shadow: 0 0 8px var(--green-400)"></span>Moliyaviy Hisob-kitob</div>
+          <h2 class="reveal" style="text-align: left; margin-bottom: 20px;">To'lovlar va qarzlar <span class="text-gradient" style="background: linear-gradient(135deg, #fff 30%, var(--green-400) 100%); -webkit-background-clip: text;">nazorat ostida</span></h2>
+          <p class="reveal" style="text-align: left; margin-bottom: 24px; font-size: 1rem; color: var(--white-60)">
+            O'quv markazining barcha kirim va chiqimlarini hisobga oling. Kimda to'lov muddati o'tganligini tizim o'zi avtomatik hisoblab boradi.
+          </p>
+          <div class="reveal" style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="display:flex; gap:10px; align-items:center;">
+              <span class="check" style="color: var(--green-400)">&#x2713;</span> <span style="font-size: 0.95rem;">Qarzdor talabalar ro'yxatini bir klikda aniqlash</span>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <span class="check" style="color: var(--green-400)">&#x2713;</span> <span style="font-size: 0.95rem;">Tushumlar va xarajatlar dinamikasi (diagrammalar)</span>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <span class="check" style="color: var(--green-400)">&#x2713;</span> <span style="font-size: 0.95rem;">O'qituvchilar oylik maoshini darslar soniga qarab hisoblash</span>
+            </div>
+          </div>
+        </div>
+        <div class="mockup-window reveal" style="border-color: rgba(52, 211, 153, 0.2)">
+          <div class="mockup-header">
+            <div class="mockup-dot"></div>
+            <div class="mockup-dot"></div>
+            <div class="mockup-dot"></div>
+            <span style="font-size: 0.75rem; color: var(--white-40); margin-left: 10px;">ilmoz.uz/finance</span>
+          </div>
+          <div class="mockup-body" style="font-size: 0.8rem; text-align: left;">
+            <div style="background: rgba(255,255,255,0.02); padding: 12px; border-radius: 12px; margin-bottom: 12px; border: 1px solid var(--white-05)">
+              <span style="font-size: 0.7rem; color: var(--white-40);">Ushbu oydagi tushum</span>
+              <p style="font-size: 1.4rem; font-weight:800; color: var(--green-400); text-align: left; margin: 2px 0 0;">24,500,000 UZS</p>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <div style="flex:1; background: rgba(255,255,255,0.02); padding: 8px; border-radius: 10px; border: 1px solid var(--white-05)">
+                <span style="font-size: 0.65rem; color: var(--white-40);">Xarajatlar</span>
+                <p style="font-size: 1rem; font-weight:700; color: var(--pink-400); text-align:left; margin:0;">6,200,000</p>
+              </div>
+              <div style="flex:1; background: rgba(255,255,255,0.02); padding: 8px; border-radius: 10px; border: 1px solid var(--white-05)">
+                <span style="font-size: 0.65rem; color: var(--white-40);">Kutilayotgan qarzlar</span>
+                <p style="font-size: 1rem; font-weight:700; color: #f59e0b; text-align:left; margin:0;">3,800,000</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: VISUAL SCHEDULE -->
+    <section class="slide" data-slide="5">
+      <span class="slide-number">06 / Dars Jadvali</span>
+      <div class="grid-2" style="align-items: center;">
+        <div class="mockup-window reveal" style="border-color: rgba(34, 211, 238, 0.2)">
+          <div class="mockup-header">
+            <div class="mockup-dot"></div>
+            <div class="mockup-dot"></div>
+            <div class="mockup-dot"></div>
+            <span style="font-size: 0.75rem; color: var(--white-40); margin-left: 10px;">ilmoz.uz/schedule</span>
+          </div>
+          <div class="mockup-body" style="font-size: 0.75rem; padding: 12px;">
+            <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap: 4px; text-align:center; font-weight:700; border-bottom:1px solid var(--white-10); padding-bottom:6px; margin-bottom:6px;">
+              <span>Vaqt</span>
+              <span>1-xona</span>
+              <span>2-xona</span>
+              <span>3-xona</span>
+            </div>
+            <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap: 4px; align-items:center; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.02);">
+              <span style="color:var(--white-40)">14:00</span>
+              <span style="background: rgba(37,99,235,0.15); color: var(--brand-300); padding: 4px; border-radius:4px;">IELTS</span>
+              <span style="color:var(--white-20)">— Bo'sh</span>
+              <span style="background: rgba(167,139,250,0.15); color: var(--purple-400); padding: 4px; border-radius:4px;">Math</span>
+            </div>
+            <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap: 4px; align-items:center; padding: 6px 0;">
+              <span style="color:var(--white-40)">16:00</span>
+              <span style="color:var(--white-20)">— Bo'sh</span>
+              <span style="background: rgba(52,211,153,0.15); color: var(--green-400); padding: 4px; border-radius:4px;">Python</span>
+              <span style="background: rgba(37,99,235,0.15); color: var(--brand-300); padding: 4px; border-radius:4px;">Grammar</span>
+            </div>
+          </div>
+        </div>
+        <div style="text-align: left;">
+          <div class="badge reveal" style="background: rgba(34, 211, 238, 0.1); border-color: rgba(34, 211, 238, 0.25); color: var(--cyan-400);"><span class="dot" style="background: var(--cyan-400); box-shadow: 0 0 8px var(--cyan-400)"></span>Aqlli Jadval</div>
+          <h2 class="reveal" style="text-align: left; margin-bottom: 20px;">Xonalar va o'qituvchilar <span class="text-gradient" style="background: linear-gradient(135deg, #fff 30%, var(--cyan-400) 100%); -webkit-background-clip: text;">to'qnashuvsiz</span></h2>
+          <p class="reveal" style="text-align: left; margin-bottom: 24px; font-size: 1rem; color: var(--white-60)">
+            Vizual jadval yordamida har bir xonaning yoki o'qituvchining qaysi soatda bandligini aniq ko'rib turasiz.
+          </p>
+          <div class="reveal" style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="display:flex; gap:10px; align-items:center;">
+              <span class="check" style="color: var(--cyan-400)">&#x2713;</span> <span style="font-size: 0.95rem;">Xonalar kesimida qulay dars jadvali jadvali</span>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <span class="check" style="color: var(--cyan-400)">&#x2713;</span> <span style="font-size: 0.95rem;">Bir vaqtda bitta xonaga ikki dars qo'yilishini oldini olish</span>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <span class="check" style="color: var(--cyan-400)">&#x2713;</span> <span style="font-size: 0.95rem;">O'qituvchi jadvallarini alohida nazorat qilish</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: AI ASSISTANT (NEXOGPT) -->
+    <section class="slide" data-slide="6">
+      <span class="slide-number">07 / AI Yordamchi</span>
+      <div class="badge" style="background: rgba(167, 139, 250, 0.1); border-color: rgba(167, 139, 250, 0.25); color: var(--purple-400);"><span class="dot" style="background: var(--purple-400)"></span>NexoGPT Sun'iy Intellekt</div>
+      <h2 class="reveal">O'quv markazingiz uchun <span class="text-gradient">Shaxsiy AI</span></h2>
+      <p class="reveal" style="max-width: 650px;">
+        NexoGPT — tizim ichidagi aqlli yordamchi. U boshqaruv ishlarining 40% ini o'z zimmasiga olib, o'qituvchilar va ma'muriyatning ishini yengillashtiradi.
+      </p>
+      
+      <div class="grid-3" style="margin-top: 10px;">
+        <div class="glass-card reveal">
+          <div style="font-size: 1.8rem; margin-bottom: 12px;">&#x1F9E0;</div>
+          <h3 style="font-size: 1.05rem; margin-bottom: 8px;">Dars rejalarini tuzish</h3>
+          <p style="font-size: 0.8rem; color: var(--white-60); line-height: 1.5; margin: 0; text-align: left;">Istalgan mavzu bo'yicha metodik rejalar va dars senariylarini bir zumda yozib beradi.</p>
+        </div>
+        <div class="glass-card reveal">
+          <div style="font-size: 1.8rem; margin-bottom: 12px;">&#x1F4DD;</div>
+          <h3 style="font-size: 1.05rem; margin-bottom: 8px;">Avtomatik testlar</h3>
+          <p style="font-size: 0.8rem; color: var(--white-60); line-height: 1.5; margin: 0; text-align: left;">Mavzu bo'yicha orqali oraliq nazorat testlarini va variantlarini avtomatik tuzib beradi.</p>
+        </div>
+        <div class="glass-card reveal">
+          <div style="font-size: 1.8rem; margin-bottom: 12px;">&#x1F4C8;</div>
+          <h3 style="font-size: 1.05rem; margin-bottom: 8px;">Tezkor buyruqlar</h3>
+          <p style="font-size: 0.8rem; color: var(--white-60); line-height: 1.5; margin: 0; text-align: left;">Oddiy ovozli yoki yozma so'rov orqali kurslar yaratish va talabalar holatini o'zgartirish.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: KEY ADVANTAGES -->
+    <section class="slide" data-slide="7">
+      <span class="slide-number">08 / Nega biz?</span>
+      <h2 class="reveal">Nega aynan <span class="text-gradient">Ilmoz</span> tizimi?</h2>
+      <p class="reveal">Mahalliy o'quv markazlari ehtiyojlariga to'liq moslashtirilgan yechim</p>
+      
+      <div class="grid-3" style="margin-top: 10px;">
+        <div class="glass-card reveal" style="text-align: left;">
+          <div class="feature-icon" style="background: rgba(37, 99, 235, 0.1); color: var(--brand-400)">&#x1F4F1;</div>
+          <h3 style="font-size: 1.1rem; margin: 12px 0 6px;">100% Mobil Qulaylik</h3>
+          <p style="font-size: 0.85rem; color: var(--white-60); text-align: left; margin: 0;"> Administratorlar va o'qituvchilar barcha ishlarni telefon orqali bemalol bajara olishadi.</p>
+        </div>
+        <div class="glass-card reveal" style="text-align: left;">
+          <div class="feature-icon" style="background: rgba(167, 139, 250, 0.1); color: var(--purple-400)">&#x1F310;</div>
+          <h3 style="font-size: 1.1rem; margin: 12px 0 6px;">To'liq O'zbek tilida</h3>
+          <p style="font-size: 0.85rem; color: var(--white-60); text-align: left; margin: 0;"> Tizimdagi har bir so'z, hisobot va bo'lim o'zbek tilida bo'lgani uchun tushunish juda oson.</p>
+        </div>
+        <div class="glass-card reveal" style="text-align: left;">
+          <div class="feature-icon" style="background: rgba(52, 211, 153, 0.1); color: var(--green-400)">&#x1F680;</div>
+          <h3 style="font-size: 1.1rem; margin: 12px 0 6px;">Tezkor boshlash</h3>
+          <p style="font-size: 0.85rem; color: var(--white-60); text-align: left; margin: 0;"> Hech qanday dasturlarni o'rnatish shart emas. Tizim brauzerda 5 daqiqa ichida ishga tushadi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: EXPERIMENTAL MODE -->
+    <section class="slide" data-slide="8">
+      <span class="slide-number">09 / Sinov Rejimi</span>
+      <h2 class="reveal">2 oy mutlaqo <span class="text-gradient" style="background: linear-gradient(135deg, #fff 30%, var(--brand-300) 100%); -webkit-background-clip: text;">bepul foydalaning!</span></h2>
+      <p class="reveal">O'quv markazlari uchun maxsus eksperimental va sinov rejimi</p>
+      
+      <div class="grid-3" style="margin-top: 16px;">
+        <div class="glass-card reveal" style="text-align: center;">
+          <div style="font-size: 2rem; margin-bottom: 12px;">&#x1F680;</div>
+          <h3 style="font-size: 1.1rem; margin-bottom: 8px; color: var(--brand-300);">To'liq imkoniyatlar</h3>
+          <p style="font-size: 0.8rem; color: var(--white-60); line-height: 1.5; margin: 0; text-align: left;">Hech qanday cheklovlarsiz: CRM, moliya, avtomatik davomat, aqlli jadvallar va NexoGPT AI yordamchisidan to'liq foydalanasiz.</p>
+        </div>
+        <div class="glass-card reveal" style="text-align: center; border-color: rgba(37, 99, 235, 0.4); box-shadow: 0 0 30px rgba(37,99,235,0.15)">
+          <div style="font-size: 2.2rem; margin-bottom: 12px;">&#x1F381;</div>
+          <h3 style="font-size: 1.1rem; margin-bottom: 8px; color: var(--green-400);">2 oy bepul</h3>
+          <p style="font-size: 0.8rem; color: var(--white-60); line-height: 1.5; margin: 0; text-align: left;">Tizimni sinab ko'rishingiz uchun 2 oylik muddat mutlaqo bepul taqdim etiladi. Hech qanday to'lov kartalari yoki majburiyatlar talab qilinmaydi.</p>
+        </div>
+        <div class="glass-card reveal" style="text-align: center;">
+          <div style="font-size: 2rem; margin-bottom: 12px;">&#x1F4AC;</div>
+          <h3 style="font-size: 1.1rem; margin-bottom: 8px; color: var(--purple-400);">Bepul sozlash</h3>
+          <p style="font-size: 0.8rem; color: var(--white-60); line-height: 1.5; margin: 0; text-align: left;">Biz sizga tizimni sozlashda yordam beramiz: xonalar va dars jadvallarini kiritamiz, amaldagi o'quvchilar bazasini oson ko'chirib beramiz.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: THANK YOU & CONTACT -->
+    <section class="slide" data-slide="9">
+      <h1 class="text-gradient-animated reveal" style="font-size: 4rem; font-weight: 900; margin-bottom: 10px;">Ilmoz bilan hamkorlik</h1>
+      <p class="reveal" style="font-size: 1.2rem; color: var(--white-80); margin-bottom: 30px;">
+        O'quv markazingiz faoliyatini bugundan boshlab raqamlashtiring va 3 barobar vaqt tejang.
+      </p>
+      
+      <div class="contact-grid">
+        <div class="contact-box reveal">
+          <div class="contact-icon">&#x1F4EE;</div>
+          <div style="text-align: left;">
+            <div style="font-size: 0.7rem; color: var(--white-40)">Email</div>
+            <div style="font-size: 0.9rem; font-weight: 600;">info@ilmoz.uz</div>
+          </div>
+        </div>
+        <div class="contact-box reveal">
+          <div class="contact-icon">&#x1F4F1;</div>
+          <div style="text-align: left;">
+            <div style="font-size: 0.7rem; color: var(--white-40)">Telefon</div>
+            <div style="font-size: 0.9rem; font-weight: 600;">+998 95 974 46 35</div>
+          </div>
+        </div>
+        <div class="contact-box reveal">
+          <div class="contact-icon">&#x1F310;</div>
+          <div style="text-align: left;">
+            <div style="font-size: 0.7rem; color: var(--white-40)">Sayt</div>
+            <div style="font-size: 0.9rem; font-weight: 600;">ilmoz.uz</div>
+          </div>
+        </div>
+        <div class="contact-box reveal">
+          <div class="contact-icon">&#x1F4F2;</div>
+          <div style="text-align: left;">
+            <div style="font-size: 0.7rem; color: var(--white-40)">Telegram</div>
+            <div style="font-size: 0.9rem; font-weight: 600;">t.me/ilmoz_news</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="nav-controls">
+    <button class="nav-btn" id="prevBtn" onclick="go(-1)" disabled>&#8592;</button>
+    <div class="nav-dots" id="navDots"></div>
+    <span class="slide-counter" id="slideCounter">1 / 10</span>
+    <button class="nav-btn" id="nextBtn" onclick="go(1)">&#8594;</button>
+  </div>
+
+  <script>
+    // Particles System
+    (function () {
+      const c = document.getElementById('particles'), x = c.getContext('2d');
+      let W, H, P = [];
+      function resize() { 
+        W = c.width = innerWidth; 
+        H = c.height = innerHeight; 
+        P = []; 
+        for (let i = 0; i < 70; i++) P.push({ 
+          x: Math.random() * W, 
+          y: Math.random() * H, 
+          r: 0.5 + Math.random() * 1.5, 
+          vx: (Math.random() - 0.5) * 0.25, 
+          vy: (Math.random() - 0.5) * 0.25, 
+          o: 0.08 + Math.random() * 0.35 
+        });
+      }
+      resize(); 
+      window.addEventListener('resize', resize);
+      
+      (function draw() {
+        x.clearRect(0, 0, W, H);
+        P.forEach(p => { 
+          p.x += p.vx; 
+          p.y += p.vy; 
+          if (p.x < 0) p.x = W; 
+          if (p.x > W) p.x = 0; 
+          if (p.y < 0) p.y = H; 
+          if (p.y > H) p.y = 0; 
+          x.beginPath(); 
+          x.arc(p.x, p.y, p.r, 0, Math.PI * 2); 
+          x.fillStyle = 'rgba(87,133,255,' + p.o + ')'; 
+          x.fill();
+        });
+        
+        for (let i = 0; i < P.length; i++) {
+          for (let j = i + 1; j < P.length; j++) { 
+            const dx = P[i].x - P[j].x, dy = P[i].y - P[j].y, d = Math.sqrt(dx * dx + dy * dy); 
+            if (d < 140) { 
+              x.beginPath(); 
+              x.moveTo(P[i].x, P[i].y); 
+              x.lineTo(P[j].x, P[j].y); 
+              x.strokeStyle = 'rgba(37,99,235,' + ((1 - d / 140) * 0.05) + ')'; 
+              x.stroke();
+            } 
+          }
+        }
+        requestAnimationFrame(draw);
+      })();
+    })();
+
+    // Slide Controls
+    const slides = document.querySelectorAll('.slide'), dotsEl = document.getElementById('navDots'), counter = document.getElementById('slideCounter'), prevBtn = document.getElementById('prevBtn'), nextBtn = document.getElementById('nextBtn'), prog = document.getElementById('progressBar');
+    let cur = 0, busy = false; const TOT = slides.length;
+    slides.forEach((_, i) => { 
+      const d = document.createElement('button'); 
+      d.className = 'nav-dot' + (i === 0 ? ' active' : ''); 
+      d.onclick = () => goTo(i); 
+      dotsEl.appendChild(d);
+    });
+
+    function updateUI() { 
+      document.querySelectorAll('.nav-dot').forEach((d, i) => d.classList.toggle('active', i === cur)); 
+      counter.textContent = (cur + 1) + ' / ' + TOT; 
+      prevBtn.disabled = cur === 0; 
+      nextBtn.disabled = cur === TOT - 1; 
+      prog.style.width = ((cur + 1) / TOT * 100) + '%';
+    }
+
+    function animIn(slide, dir) {
+      const els = slide.querySelectorAll('.reveal');
+      gsap.set(slide, { x: dir * 70, opacity: 1 });
+      gsap.to(slide, { x: 0, duration: 0.65, ease: 'power3.out' });
+      gsap.fromTo(els, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.07, delay: 0.12 });
+    }
+
+    function animOut(slide, dir) { 
+      gsap.to(slide, { x: -dir * 70, opacity: 0, duration: 0.45, ease: 'power2.in' });
+    }
+
+    function goTo(n) {
+      if (n < 0 || n >= TOT || n === cur || busy) return;
+      busy = true; 
+      const dir = n > cur ? 1 : -1, prev = slides[cur], next = slides[n];
+      animOut(prev, dir);
+      setTimeout(() => { 
+        prev.classList.remove('active'); 
+        next.classList.add('active'); 
+        cur = n; 
+        updateUI(); 
+        animIn(next, dir); 
+        busy = false;
+      }, 450);
+    }
+    
+    function go(dir) { goTo(cur + dir); }
+
+    // Initial Trigger
+    setTimeout(() => { 
+      gsap.fromTo(slides[0].querySelectorAll('.reveal'), { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1, delay: 0.15 });
+    }, 100);
+    updateUI();
+
+    // Keyboard & Swipes
+    document.addEventListener('keydown', e => { 
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); go(1); } 
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); go(-1); } 
+    });
+    
+    let sx = 0; 
+    document.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }); 
+    document.addEventListener('touchend', e => { 
+      const dx = e.changedTouches[0].clientX - sx; 
+      if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1);
+    });
+  </script>
+</body>
+
+</html>
